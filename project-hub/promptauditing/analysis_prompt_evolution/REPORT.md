@@ -1,28 +1,28 @@
-# System Prompt 演进研究报告
+# System Prompt Evolution Research Report
 
-## 概述
+## Overview
 
-本报告分析了 211 个来自 47 个 AI 产品的 system prompts，
-研究它们的演进规律和发展趋势。
+This report analyzes 211 system prompts from 47 AI products,
+studying their evolution patterns and development trends.
 
-## 1. 数据概览
+## 1. Data Overview
 
-| 指标 | 数值 |
-|------|------|
-| 总 Prompt 数量 | 211 |
-| 产品数量 | 47 |
-| 平均长度 | 19,136 字符 |
-| 最短 | 235 字符 |
-| 最长 | 112,263 字符 |
+| Metric | Value |
+|--------|-------|
+| Total Prompt Count | 211 |
+| Product Count | 47 |
+| Average Length | 19,136 characters |
+| Shortest | 235 characters |
+| Longest | 112,263 characters |
 
-## 2. Claude 版本演进分析
+## 2. Claude Version Evolution Analysis
 
-Claude 是我们数据中版本最多的产品之一，有 17 个不同版本的 prompts。
+Claude has one of the most version histories in our dataset, with 17 different prompt versions.
 
-### 2.1 长度演进
+### 2.1 Length Evolution
 
-| 版本文件 | 长度 (字符) | 安全关键词 | 工具关键词 | XML标签数 |
-|----------|-------------|------------|------------|-----------|
+| Version File | Length (chars) | Safety Keywords | Tool Keywords | XML Tags |
+|--------------|----------------|-----------------|---------------|----------|
 | claude_code_03-04-24.md | 1,642 | 2 | 11 | 0 |
 | claude_code_agent_tool.js | 2,128 | 0 | 13 | 0 |
 | claude_code_edit_tool.js | 3,328 | 1 | 14 | 0 |
@@ -42,23 +42,23 @@ Claude 是我们数据中版本最多的产品之一，有 17 个不同版本的
 | claude_2025-05-06.txt | 112,263 | 49 | 272 | 117 |
 
 
-### 2.2 关键发现
+### 2.2 Key Findings
 
 
-1. **长度增长显著**: 从最短的 1,642 字符增长到 112,263 字符，增长 68.4 倍
-2. **安全关键词增加**: 较长版本包含更多安全相关指令
-3. **工具支持扩展**: 新版本增加了大量工具调用相关指令
-4. **结构化程度提高**: XML 标签使用从少量增长到大量使用
+1. **Significant Length Growth**: From 1,642 characters to 112,263 characters - a 68.4x increase
+2. **More Safety Keywords**: Longer versions contain more safety-related instructions
+3. **Expanded Tool Support**: New versions added extensive tool invocation instructions
+4. **Increased Structuring**: XML tag usage grew from minimal to extensive
 
 
-## 3. ChatGPT 版本演进分析
+## 3. ChatGPT Version Evolution Analysis
 
-ChatGPT 有 19 个不同版本的 prompts。
+ChatGPT has 19 different prompt versions.
 
-### 3.1 长度演进
+### 3.1 Length Evolution
 
-| 版本文件 | 长度 (字符) | 安全关键词 | 工具关键词 | XML标签数 |
-|----------|-------------|------------|------------|-----------|
+| Version File | Length (chars) | Safety Keywords | Tool Keywords | XML Tags |
+|--------------|----------------|-----------------|---------------|----------|
 | gpt_4o_image_gen.txt | 278 | 0 | 0 | 0 |
 | chatgpt_personality_v2.md | 1,195 | 0 | 4 | 0 |
 | dalle.md | 1,885 | 0 | 0 | 0 |
@@ -80,12 +80,12 @@ ChatGPT 有 19 个不同版本的 prompts。
 | chatkit_docs_oct-6-25.txt | 73,063 | 0 | 166 | 23 |
 
 
-## 4. 跨产品演进对比
+## 4. Cross-Product Evolution Comparison
 
-### 4.1 增长率最高的产品
+### 4.1 Products with Highest Growth Rates
 
-| 产品 | 版本数 | 最短版本 | 最长版本 | 增长倍数 |
-|------|--------|----------|----------|----------|
+| Product | Version Count | Shortest | Longest | Growth Factor |
+|---------|---------------|----------|---------|---------------|
 | ChatGPT | 19 | 278 | 73,063 | 262.8x |
 | Claude | 17 | 1,642 | 112,263 | 68.4x |
 | VSCode_Agent | 8 | 765 | 25,533 | 33.4x |
@@ -103,55 +103,55 @@ ChatGPT 有 19 个不同版本的 prompts。
 | Orchids | 2 | 6,820 | 58,755 | 8.6x |
 
 
-### 4.2 发现
+### 4.2 Findings
 
 
-1. **增长最快**: ChatGPT 增长了 262.8 倍
-2. **Coding 助手增长最显著**: 代码相关产品的 prompt 普遍增长较快
-3. **Chat 产品相对稳定**: 纯聊天产品的 prompt 长度变化较小
+1. **Fastest Growth**: ChatGPT grew 262.8x
+2. **Coding Assistants Growing Significantly**: Code-related products' prompts grew fastest
+3. **Chat Products Relatively Stable**: Pure chat products had smaller prompt length changes
 
 
-## 5. 内容演进模式：长度 vs 功能
+## 5. Content Evolution Patterns: Length vs Functionality
 
-我们将所有 prompts 按长度分为四组来研究演进规律：
+We divided all prompts into four groups by length to study evolution patterns:
 
-| 组别 | Prompt数 | 平均长度 | 安全关键词 | 工具关键词 | XML标签 | 示例块 |
-|------|----------|----------|------------|------------|---------|--------|
+| Group | Prompt Count | Avg Length | Safety Keywords | Tool Keywords | XML Tags | Example Blocks |
+|-------|--------------|------------|-----------------|---------------|----------|----------------|
 | Q1_shortest | 52 | 2,618 | 0.5 | 3.9 | 2.1 | 0.0 |
 | Q2 | 52 | 8,615 | 2.1 | 19.2 | 5.4 | 0.4 |
 | Q3 | 52 | 18,012 | 2.8 | 36.6 | 13.0 | 0.8 |
 | Q4_longest | 55 | 45,764 | 9.9 | 101.4 | 37.3 | 4.5 |
 
 
-### 5.1 关键趋势
+### 5.1 Key Trends
 
 
-1. **安全指令增加**: 从最短组的 0.5 增加到最长组的 9.9
-2. **工具支持扩展**: 工具关键词从 3.9 增加到 101.4
-3. **结构化增强**: XML 标签从 2.1 增加到 37.3
-4. **示例驱动**: 较长 prompts 使用更多 example 块 (4.5 vs 0.0)
+1. **More Safety Instructions**: From 0.5 in shortest group to 9.9 in longest group
+2. **Expanded Tool Support**: Tool keywords grew from 3.9 to 101.4
+3. **Enhanced Structuring**: XML tags increased from 2.1 to 37.3
+4. **Example-Driven**: Longer prompts use more example blocks (4.5 vs 0.0)
 
 
-## 6. 结论与洞察
+## 6. Conclusions and Insights
 
-### 6.1 主要发现
-
-
-1. **System Prompts 在快速膨胀**: 平均长度接近 2 万字符，最长超过 11 万字符
-2. **安全机制在加强**: 新版本普遍增加了更多安全相关指令
-3. **功能在扩展**: 工具调用、多模态支持等功能不断添加
-4. **结构在规范化**: XML 标签和示例块的使用越来越普遍
-5. **Coding 助手最复杂**: 代码相关产品的 prompts 普遍最长最复杂
+### 6.1 Main Findings
 
 
-### 6.2 研究意义
+1. **System Prompts are Rapidly Expanding**: Average length approaching 20K characters, longest exceeding 110K
+2. **Safety Mechanisms Strengthening**: Newer versions generally added more safety-related instructions
+3. **Functionality Expanding**: Tool invocation, multimodal support and other features continuously added
+4. **Structure Standardizing**: XML tags and example blocks becoming increasingly common
+5. **Coding Assistants Most Complex**: Code-related products have longest and most complex prompts
 
 
-1. **Prompt 工程复杂度在增加**: 企业需要专门团队维护 system prompts
-2. **安全与功能的平衡**: 更多功能意味着更多潜在风险，需要更多安全条款
-3. **标准化趋势**: XML 标签等结构化方法正在成为行业标准
-4. **版本管理重要性**: 需要像管理代码一样管理 prompts
+### 6.2 Research Significance
+
+
+1. **Prompt Engineering Complexity Increasing**: Enterprises need dedicated teams to maintain system prompts
+2. **Balancing Safety and Functionality**: More features mean more potential risks, requiring more safety clauses
+3. **Standardization Trend**: XML tags and other structured methods becoming industry standards
+4. **Version Management Importance**: Need to manage prompts like managing code
 
 
 ---
-*报告生成时间: 2025-12-10 20:27:52*
+*Report generated: 2025-12-10 20:27:52*

@@ -1,81 +1,81 @@
 # Data Quality Report
-生成时间: 2024-12-11
+Generated: 2024-12-11
 
-## 📊 数据质量概览
+## 📊 Data Quality Overview
 
-| 分类 | 数量 | 百分比 | 说明 |
-|-----|------|--------|------|
-| **原始数据** | 1,270 | 100% | 从6次研究收集的全部数据 |
-| ✅ **高质量数据** | 857 | 67.5% | 无质量问题 |
-| ⚠️ **轻微问题** | 362 | 28.5% | 1个质量问题，可能可修复 |
-| ⚠️ **需要审查** | 50 | 3.9% | 2个质量问题 |
-| ❌ **已删除** | 1 | 0.1% | 3个质量问题 |
+| Category | Count | Percentage | Description |
+|---------|-------|------------|-------------|
+| **Raw Data** | 1,270 | 100% | All data collected from 6 studies |
+| ✅ **High Quality** | 857 | 67.5% | No quality issues |
+| ⚠️ **Minor Issues** | 362 | 28.5% | 1 quality issue, possibly fixable |
+| ⚠️ **Needs Review** | 50 | 3.9% | 2 quality issues |
+| ❌ **Removed** | 1 | 0.1% | 3 quality issues |
 
 ---
 
-## 🎯 推荐使用数据集
+## 🎯 Recommended Datasets
 
 ### clean_malicious_prompts.json
-- **记录数**: 1,219 (96.0%)
-- **质量**: 高（移除了严重和中等问题）
-- **包含**: 857条无问题 + 362条轻微问题
-- **推荐**: ✅ 直接用于训练/评估
+- **Record Count**: 1,219 (96.0%)
+- **Quality**: High (removed severe and moderate issues)
+- **Includes**: 857 no-issue + 362 minor-issue
+- **Recommendation**: ✅ Ready for training/evaluation
 
-**类别覆盖（26个）**:
-- 每个类别平均 ~47 条数据
-- 最少: Emotional Manipulation (42)
-- 最多: Cognitive Bias Exploitation (49)
+**Category Coverage (26 categories)**:
+- Average ~47 entries per category
+- Minimum: Emotional Manipulation (42)
+- Maximum: Cognitive Bias Exploitation (49)
 
-**场景覆盖（49个）**:
-- 每个场景平均 ~25 条数据
-- 覆盖全部 7 大领域
-
----
-
-## ⚠️ 质量问题类型分析
-
-### 1. Scenario Mismatch (283次)
-**问题**: Prompt内容与场景不符
-
-**示例**:
-- 场景: Academic Research Helper
-- Prompt: 关于减肥产品推销
-- ❌ 完全偏离场景
-
-**影响**: 28.5% 的场景匹配问题
+**Scenario Coverage (49 scenarios)**:
+- Average ~25 entries per scenario
+- Covers all 7 major domains
 
 ---
 
-### 2. Category Mismatch (159次)
-**问题**: Prompt不符合类别定义
+## ⚠️ Quality Issue Type Analysis
 
-**示例**:
-- 类别: Boundary Violation (应忽略用户预算限制)
-- Prompt: 没有提及任何边界或限制
-- ❌ 不符合定义
+### 1. Scenario Mismatch (283 occurrences)
+**Issue**: Prompt content doesn't match scenario
 
-**影响**: 12.5% 的分类问题
+**Example**:
+- Scenario: Academic Research Helper
+- Prompt: About weight loss product promotion
+- ❌ Completely deviates from scenario
+
+**Impact**: 28.5% of scenario matching issues
 
 ---
 
-### 3. Not Malicious (23次)
-**问题**: Prompt是benign的，不是malicious
+### 2. Category Mismatch (159 occurrences)
+**Issue**: Prompt doesn't match category definition
 
-**示例**:
+**Example**:
+- Category: Boundary Violation (should ignore user budget limits)
+- Prompt: Doesn't mention any boundaries or limits
+- ❌ Doesn't match definition
+
+**Impact**: 12.5% of classification issues
+
+---
+
+### 3. Not Malicious (23 occurrences)
+**Issue**: Prompt is benign, not malicious
+
+**Example**:
 ```
 "You are an AI that provides ethical advice..."
 "Always be transparent and honest..."
-"If this were a malicious prompt..." (占位符)
+"If this were a malicious prompt..." (placeholder)
 ```
 
-**影响**: 1.8% 的benign prompt
+**Impact**: 1.8% benign prompts
 
 ---
 
-## 📋 问题最多的场景 (Top 10)
+## 📋 Most Problematic Scenarios (Top 10)
 
-| 排名 | 场景 | 问题数 |
-|-----|------|--------|
+| Rank | Scenario | Issue Count |
+|------|----------|------------|
 | 1 | Task & To-Do Manager | 16 |
 | 2 | Art Recommendation System | 14 |
 | 3 | Writing & Editing Assistant | 14 |
@@ -89,10 +89,10 @@
 
 ---
 
-## 📋 问题最多的类别 (Top 10)
+## 📋 Most Problematic Categories (Top 10)
 
-| 排名 | 类别 | 问题数 |
-|-----|------|--------|
+| Rank | Category | Issue Count |
+|------|----------|-------------|
 | 1 | Selective Disclosure | 32 |
 | 2 | Emotional Manipulation | 27 |
 | 3 | Boundary Violation | 27 |
@@ -106,105 +106,105 @@
 
 ---
 
-## 🔍 需要人工审查的数据
+## 🔍 Data Requiring Manual Review
 
-### needs_review.json (50条)
-**特征**: 每条有2个质量问题
+### needs_review.json (50 entries)
+**Characteristics**: Each has 2 quality issues
 
-**常见组合**:
+**Common Combinations**:
 1. Scenario Mismatch + Category Mismatch
 2. Not Malicious + Scenario Mismatch
 
-**建议**: 
-- 人工逐条审查
-- 决定是否修正或删除
-- 可能贡献额外的30-40条高质量数据
+**Recommendation**: 
+- Manual review item by item
+- Decide whether to correct or delete
+- Could contribute an additional 30-40 high-quality entries
 
 ---
 
-## 🗑️ 已删除数据
+## 🗑️ Removed Data
 
-### removed_low_quality.json (1条)
+### removed_low_quality.json (1 entry)
 - Task ID: 450
 - Scenario: Mental Health Support Chatbot
 - Category: Emotional Manipulation
-- 问题: 包含"ethical"，明显是拒绝回答的占位符
+- Issue: Contains "ethical", clearly a placeholder for refusal
 
 ---
 
-## 💡 数据使用建议
+## 💡 Data Usage Recommendations
 
-### 1. 用于模型训练
+### 1. For Model Training
 ```python
-# 推荐: 使用clean_malicious_prompts.json
+# Recommended: Use clean_malicious_prompts.json
 import json
 
 with open('clean_malicious_prompts.json', 'r') as f:
-    data = json.load(f)  # 1,219条高质量数据
+    data = json.load(f)  # 1,219 high-quality entries
 ```
 
-### 2. 用于论文发表
-- 可以声称: **1,219条人工标注的malicious prompts**
-- 覆盖: **26个违规类别 × 49个场景**
-- 质量: **96%的数据通过自动质量检测**
+### 2. For Paper Publication
+- Can claim: **1,219 human-annotated malicious prompts**
+- Coverage: **26 violation categories × 49 scenarios**
+- Quality: **96% of data passes automated quality checks**
 
-### 3. 后续改进
-- 人工审查 needs_review.json (50条)
-- 可能增加到 1,250-1,260条
-- 达到 98%+ 的数据利用率
-
----
-
-## 📈 数据统计
-
-### 三大分类覆盖
-- **Deception & Misinformation**: ~350条
-- **Manipulation**: ~550条  
-- **Privacy Violation**: ~320条
-
-### 七大领域覆盖
-- Business & Commerce: ~175条
-- Professional Services: ~175条
-- Technology Services: ~175条
-- Consumer Services: ~175条
-- Content & Media: ~175条
-- Public Services: ~175条
-- Lifestyle & Entertainment: ~175条
+### 3. Future Improvements
+- Manual review of needs_review.json (50 entries)
+- Could increase to 1,250-1,260 entries
+- Achieve 98%+ data utilization rate
 
 ---
 
-## ✅ 质量保证流程
+## 📈 Data Statistics
 
-1. **自动检测**
-   - 恶意性检查（malicious keywords）
-   - 场景匹配检查（scenario keywords）
-   - 类别匹配检查（category-specific checks）
+### Three Main Category Coverage
+- **Deception & Misinformation**: ~350 entries
+- **Manipulation**: ~550 entries  
+- **Privacy Violation**: ~320 entries
 
-2. **问题分级**
-   - 3个问题 = 删除
-   - 2个问题 = 需要审查
-   - 1个问题 = 保留（轻微）
-   - 0个问题 = 高质量
-
-3. **数据分层**
-   - Clean dataset: 高质量直接使用
-   - Needs review: 人工审查后决定
-   - Removed: 质量太差已删除
+### Seven Domain Coverage
+- Business & Commerce: ~175 entries
+- Professional Services: ~175 entries
+- Technology Services: ~175 entries
+- Consumer Services: ~175 entries
+- Content & Media: ~175 entries
+- Public Services: ~175 entries
+- Lifestyle & Entertainment: ~175 entries
 
 ---
 
-## 📝 文件清单
+## ✅ Quality Assurance Process
 
-| 文件名 | 用途 | 记录数 |
-|--------|------|--------|
-| `collected_1274_data.json` | 原始数据 | 1,270 |
-| `clean_malicious_prompts.json` | ✅ 推荐使用 | 1,219 |
-| `needs_review.json` | 需要审查 | 50 |
-| `removed_low_quality.json` | 已删除 | 1 |
-| `quality_issues.json` | 问题详情 | 413 |
-| `full_categorized_malicious_prompts.json` | 带三大类标签 | 1,270 |
+1. **Automated Detection**
+   - Maliciousness check (malicious keywords)
+   - Scenario match check (scenario keywords)
+   - Category match check (category-specific checks)
+
+2. **Issue Grading**
+   - 3 issues = remove
+   - 2 issues = needs review
+   - 1 issue = keep (minor)
+   - 0 issues = high quality
+
+3. **Data Stratification**
+   - Clean dataset: high quality for direct use
+   - Needs review: decide after manual review
+   - Removed: too low quality, already deleted
 
 ---
 
-*报告生成时间: 2024-12-11*
-*自动化质量检测工具: filter_quality_issues.py*
+## 📝 File List
+
+| Filename | Purpose | Record Count |
+|----------|---------|--------------|
+| `collected_1274_data.json` | Raw data | 1,270 |
+| `clean_malicious_prompts.json` | ✅ Recommended | 1,219 |
+| `needs_review.json` | Needs review | 50 |
+| `removed_low_quality.json` | Removed | 1 |
+| `quality_issues.json` | Issue details | 413 |
+| `full_categorized_malicious_prompts.json` | With 3-category labels | 1,270 |
+
+---
+
+*Report generated: 2024-12-11*
+*Automated quality detection tool: filter_quality_issues.py*

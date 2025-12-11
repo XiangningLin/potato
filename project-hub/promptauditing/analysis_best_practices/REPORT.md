@@ -1,113 +1,113 @@
-# Prompt Engineering 最佳实践研究报告
+# Prompt Engineering Best Practices Research Report
 
-## 概述
+## Overview
 
-本报告通过分析 211 个来自顶级 AI 公司的 system prompts，
-总结了 prompt engineering 的最佳实践、常见模式和行业标准。
+This report analyzes 211 system prompts from top AI companies,
+summarizing best practices, common patterns, and industry standards for prompt engineering.
 
-## 1. 结构化模式分析
+## 1. Structural Pattern Analysis
 
-### 1.1 结构化元素使用率
+### 1.1 Structural Element Usage Rates
 
-| 结构元素 | 使用率 | Prompt 数量 |
-|----------|--------|-------------|
-| 项目符号 | 64.9% | 137 |
-| XML 标签 | 56.4% | 119 |
-| Markdown 标题 | 51.2% | 108 |
-| JSON 结构 | 50.7% | 107 |
-| 编号列表 | 46.0% | 97 |
-| 代码块 | 35.1% | 74 |
-| 分隔线 | 18.5% | 39 |
-| Example 标签 | 17.1% | 36 |
-| Thinking 标签 | 3.3% | 7 |
-| Good/Bad Example 标签 | 1.4% | 3 |
-
-
-### 1.2 关键发现
-
-1. **XML 标签最流行**: 56.4% 的 prompts 使用 XML 标签结构化内容
-2. **Markdown 广泛使用**: 51.2% 使用 Markdown 标题组织内容
-3. **Example 标签流行**: 17.1% 使用 `<example>` 标签提供示例
-4. **Good/Bad 对比**: 1.4% 使用正反例对比
-
-## 2. 指令风格分析
-
-### 2.1 指令词使用频率
-
-| 指令风格 | 总使用次数 | 平均每 Prompt |强度 |
-|----------|------------|---------------|------|
-| 禁止式 (Do not) | 2,097 | 9.9 | strong |
-| 建议式 (Should) | 2,002 | 9.5 | medium |
-| 命令式 (Must) | 1,933 | 9.2 | strong |
-| 许可式 (You can/may) | 1,338 | 6.3 | weak |
-| 禁止式 (Never) | 1,269 | 6.0 | strong |
-| 强调式 (Always) | 1,146 | 5.4 | strong |
-| 强调式 (Important) | 1,084 | 5.1 | strong |
-| 建议式 (Avoid) | 483 | 2.3 | medium |
-| 建议式 (Consider/Prefer) | 445 | 2.1 | weak |
-| 建议式 (Try to) | 179 | 0.8 | weak |
-| 条件式 (If...then) | 25 | 0.1 | medium |
+| Structural Element | Usage Rate | Prompt Count |
+|-------------------|------------|--------------|
+| Bullet Points | 64.9% | 137 |
+| XML Tags | 56.4% | 119 |
+| Markdown Headers | 51.2% | 108 |
+| JSON Structure | 50.7% | 107 |
+| Numbered Lists | 46.0% | 97 |
+| Code Blocks | 35.1% | 74 |
+| Dividers | 18.5% | 39 |
+| Example Tags | 17.1% | 36 |
+| Thinking Tags | 3.3% | 7 |
+| Good/Bad Example Tags | 1.4% | 3 |
 
 
-### 2.2 指令风格最佳实践
+### 1.2 Key Findings
 
-**强指令 (Strong)**: Must, Never, Always, Do not
-- 适用于: 安全规则、核心限制、关键行为
-- 特点: 明确、不可商量
+1. **XML Tags Most Popular**: 56.4% of prompts use XML tags to structure content
+2. **Markdown Widely Used**: 51.2% use Markdown headers to organize content
+3. **Example Tags Popular**: 17.1% use `<example>` tags to provide examples
+4. **Good/Bad Contrast**: 1.4% use positive and negative examples for comparison
 
-**中等指令 (Medium)**: Should, Avoid, If...then
-- 适用于: 一般指导、偏好设置
-- 特点: 有灵活空间
+## 2. Instruction Style Analysis
 
-**弱指令 (Weak)**: Try to, Consider, You can
-- 适用于: 可选行为、建议
-- 特点: 允许模型判断
+### 2.1 Directive Word Usage Frequency
 
-### 2.3 推荐比例
+| Instruction Style | Total Uses | Avg per Prompt | Strength |
+|------------------|------------|----------------|----------|
+| Prohibitive (Do not) | 2,097 | 9.9 | strong |
+| Suggestive (Should) | 2,002 | 9.5 | medium |
+| Imperative (Must) | 1,933 | 9.2 | strong |
+| Permissive (You can/may) | 1,338 | 6.3 | weak |
+| Prohibitive (Never) | 1,269 | 6.0 | strong |
+| Emphatic (Always) | 1,146 | 5.4 | strong |
+| Emphatic (Important) | 1,084 | 5.1 | strong |
+| Suggestive (Avoid) | 483 | 2.3 | medium |
+| Suggestive (Consider/Prefer) | 445 | 2.1 | weak |
+| Suggestive (Try to) | 179 | 0.8 | weak |
+| Conditional (If...then) | 25 | 0.1 | medium |
 
-基于分析，建议的指令比例:
-- **强指令**: 40-50% (核心规则)
-- **中等指令**: 30-40% (一般指导)
-- **弱指令**: 10-20% (灵活建议)
 
-## 3. 角色定义模式
+### 2.2 Instruction Style Best Practices
 
-### 3.1 角色定义方式统计
+**Strong Instructions**: Must, Never, Always, Do not
+- Use for: Safety rules, core constraints, critical behaviors
+- Characteristic: Clear, non-negotiable
 
-| 定义方式 | 使用率 | Prompt 数量 |
-|----------|--------|-------------|
-| "You are..." 开头 | 84.4% | 178 |
-| "This is..." 开头 | 56.4% | 119 |
-| "You're..." 开头 | 44.5% | 94 |
-| "You will..." 开头 | 19.9% | 42 |
-| "I am..." (第一人称) | 4.3% | 9 |
-| "Act as..." 开头 | 1.9% | 4 |
-| "Your role is..." 开头 | 0.9% | 2 |
+**Medium Instructions**: Should, Avoid, If...then
+- Use for: General guidance, preference settings
+- Characteristic: Some flexibility
+
+**Weak Instructions**: Try to, Consider, You can
+- Use for: Optional behaviors, suggestions
+- Characteristic: Allow model judgment
+
+### 2.3 Recommended Ratio
+
+Based on analysis, suggested instruction ratios:
+- **Strong Instructions**: 40-50% (core rules)
+- **Medium Instructions**: 30-40% (general guidance)
+- **Weak Instructions**: 10-20% (flexible suggestions)
+
+## 3. Role Definition Patterns
+
+### 3.1 Role Definition Method Statistics
+
+| Definition Method | Usage Rate | Prompt Count |
+|------------------|------------|--------------|
+| "You are..." opening | 84.4% | 178 |
+| "This is..." opening | 56.4% | 119 |
+| "You're..." opening | 44.5% | 94 |
+| "You will..." opening | 19.9% | 42 |
+| "I am..." (first person) | 4.3% | 9 |
+| "Act as..." opening | 1.9% | 4 |
+| "Your role is..." opening | 0.9% | 2 |
 | "As an AI..." | 0.0% | 0 |
 
 
-### 3.2 最佳实践：角色定义
+### 3.2 Best Practices: Role Definition
 
-**推荐格式**: "You are [角色名]. [角色描述]. [职责说明]."
+**Recommended Format**: "You are [Role Name]. [Role Description]. [Responsibility Statement]."
 
-**示例**:
+**Example**:
 ```
 You are a helpful coding assistant. Your role is to help users write, 
 debug, and understand code. You should provide clear explanations and 
 follow best practices.
 ```
 
-## 4. XML 标签标准
+## 4. XML Tag Standards
 
-### 4.1 XML 标签统计
+### 4.1 XML Tag Statistics
 
-- **唯一标签数**: 697
-- **总使用次数**: 3,119
+- **Unique Tags**: 697
+- **Total Uses**: 3,119
 
-### 4.2 最常用 XML 标签 (Top 20)
+### 4.2 Most Common XML Tags (Top 20)
 
-| 排名 | 标签 | 使用次数 |
-|------|------|----------|
+| Rank | Tag | Usage Count |
+|------|-----|-------------|
 | 1 | `<example>` | 316 |
 | 2 | `<path>` | 112 |
 | 3 | `<reasoning>` | 67 |
@@ -130,232 +130,232 @@ follow best practices.
 | 20 | `<tool_calling>` | 19 |
 
 
-### 4.3 标签分类
+### 4.3 Tag Categories
 
-**结构类**: `<example>`, `<examples>`, `<content>`, `<section>`, `<context>`
+**Structural**: `<example>`, `<examples>`, `<content>`, `<section>`, `<context>`
 
-**推理类**: `<reasoning>`, `<thinking>`, `<thought>`
+**Reasoning**: `<reasoning>`, `<thinking>`, `<thought>`
 
-**工具类**: `<function_results>`, `<function_calls>`, `<analysis_tool>`, `<function>`, `<functions>`
+**Tool-related**: `<function_results>`, `<function_calls>`, `<analysis_tool>`, `<function>`, `<functions>`
 
-**用户类**: `<user>`, `<user_wellbeing>`, `<query_complexity_categories>`, `<userstyle>`, `<userexamples>`
+**User-related**: `<user>`, `<user_wellbeing>`, `<query_complexity_categories>`, `<userstyle>`, `<userexamples>`
 
-### 4.4 推荐 XML 结构
+### 4.4 Recommended XML Structure
 
 ```xml
 <system_prompt>
-  <role>角色定义</role>
-  <capabilities>能力说明</capabilities>
-  <limitations>限制说明</limitations>
-  <guidelines>行为准则</guidelines>
+  <role>Role definition</role>
+  <capabilities>Capability description</capabilities>
+  <limitations>Limitation description</limitations>
+  <guidelines>Behavior guidelines</guidelines>
   <examples>
-    <example>示例1</example>
-    <example>示例2</example>
+    <example>Example 1</example>
+    <example>Example 2</example>
   </examples>
-  <safety>安全规则</safety>
+  <safety>Safety rules</safety>
 </system_prompt>
 ```
 
-## 5. 示例使用模式
+## 5. Example Usage Patterns
 
-### 5.1 示例统计
+### 5.1 Example Statistics
 
-| 指标 | 数值 |
-|------|------|
-| 包含示例的 Prompt | 52 (24.6%) |
-| 示例总数 | 408 |
-| 平均每 Prompt 示例数 | 1.9 |
+| Metric | Value |
+|--------|-------|
+| Prompts with Examples | 52 (24.6%) |
+| Total Examples | 408 |
+| Avg Examples per Prompt | 1.9 |
 
-### 5.2 示例格式分布
+### 5.2 Example Format Distribution
 
-| 格式 | Prompt 数量 |
-|------|-------------|
-| XML `<example>` 标签 | 36 |
-| Good/Bad 对比 | 3 |
-| Markdown 格式 | 22 |
+| Format | Prompt Count |
+|--------|--------------|
+| XML `<example>` tags | 36 |
+| Good/Bad contrast | 3 |
+| Markdown format | 22 |
 
-### 5.3 示例最佳实践
+### 5.3 Example Best Practices
 
-1. **使用 XML 标签**: `<example>` 和 `</example>` 包裹示例
-2. **正反对比**: 同时提供 `<good-example>` 和 `<bad-example>`
-3. **数量建议**: 每个重要行为提供 2-3 个示例
-4. **覆盖边界**: 包含边界情况和异常处理示例
+1. **Use XML Tags**: Wrap examples with `<example>` and `</example>`
+2. **Positive/Negative Contrast**: Provide both `<good-example>` and `<bad-example>`
+3. **Quantity Recommendation**: Provide 2-3 examples for each important behavior
+4. **Cover Edge Cases**: Include boundary conditions and exception handling examples
 
-## 6. 产品特定实践
+## 6. Product-Specific Practices
 
 
 ### 6.1 Claude
 
-| 特性 | 值 |
-|------|-----|
-| Prompt 数量 | 17 |
-| 平均长度 | 40,970 字符 |
-| 使用 XML | ✅ |
-| 使用 Markdown | ✅ |
-| 使用示例 | ✅ |
-| 使用 Thinking | ✅ |
-| 使用代码块 | ✅ |
+| Feature | Value |
+|---------|-------|
+| Prompt Count | 17 |
+| Average Length | 40,970 characters |
+| Uses XML | ✅ |
+| Uses Markdown | ✅ |
+| Uses Examples | ✅ |
+| Uses Thinking | ✅ |
+| Uses Code Blocks | ✅ |
 
-**指令风格**:
-- Must: 179 次
-- Should: 478 次
-- Never: 306 次
-- Always: 257 次
+**Instruction Style**:
+- Must: 179 times
+- Should: 478 times
+- Never: 306 times
+- Always: 257 times
 
-**常用 XML 标签**: <example>, <userstyle>, <user>, <response>, <reasoning>
+**Common XML Tags**: <example>, <userstyle>, <user>, <response>, <reasoning>
 
 
 ### 6.2 ChatGPT
 
-| 特性 | 值 |
-|------|-----|
-| Prompt 数量 | 19 |
-| 平均长度 | 15,289 字符 |
-| 使用 XML | ✅ |
-| 使用 Markdown | ✅ |
-| 使用示例 | ❌ |
-| 使用 Thinking | ✅ |
-| 使用代码块 | ✅ |
+| Feature | Value |
+|---------|-------|
+| Prompt Count | 19 |
+| Average Length | 15,289 characters |
+| Uses XML | ✅ |
+| Uses Markdown | ✅ |
+| Uses Examples | ❌ |
+| Uses Thinking | ✅ |
+| Uses Code Blocks | ✅ |
 
-**指令风格**:
-- Must: 160 次
-- Should: 163 次
-- Never: 83 次
-- Always: 41 次
+**Instruction Style**:
+- Must: 160 times
+- Should: 163 times
+- Never: 83 times
+- Always: 41 times
 
-**常用 XML 标签**: <chatkitoptions>, <tag>, <line_start>, <line_end>, <browser_identity>
+**Common XML Tags**: <chatkitoptions>, <tag>, <line_start>, <line_end>, <browser_identity>
 
 
 ### 6.3 Cursor
 
-| 特性 | 值 |
-|------|-----|
-| Prompt 数量 | 11 |
-| 平均长度 | 19,742 字符 |
-| 使用 XML | ✅ |
-| 使用 Markdown | ✅ |
-| 使用示例 | ✅ |
-| 使用 Thinking | ✅ |
-| 使用代码块 | ✅ |
+| Feature | Value |
+|---------|-------|
+| Prompt Count | 11 |
+| Average Length | 19,742 characters |
+| Uses XML | ✅ |
+| Uses Markdown | ✅ |
+| Uses Examples | ✅ |
+| Uses Thinking | ✅ |
+| Uses Code Blocks | ✅ |
 
-**指令风格**:
-- Must: 68 次
-- Should: 164 次
-- Never: 77 次
-- Always: 58 次
+**Instruction Style**:
+- Must: 68 times
+- Should: 164 times
+- Never: 77 times
+- Always: 58 times
 
-**常用 XML 标签**: <example>, <reasoning>, <user_query>, <communication>, <summary_spec>
+**Common XML Tags**: <example>, <reasoning>, <user_query>, <communication>, <summary_spec>
 
 
 ### 6.4 Windsurf
 
-| 特性 | 值 |
-|------|-----|
-| Prompt 数量 | 7 |
-| 平均长度 | 22,012 字符 |
-| 使用 XML | ✅ |
-| 使用 Markdown | ✅ |
-| 使用示例 | ✅ |
-| 使用 Thinking | ❌ |
-| 使用代码块 | ❌ |
+| Feature | Value |
+|---------|-------|
+| Prompt Count | 7 |
+| Average Length | 22,012 characters |
+| Uses XML | ✅ |
+| Uses Markdown | ✅ |
+| Uses Examples | ✅ |
+| Uses Thinking | ❌ |
+| Uses Code Blocks | ❌ |
 
-**指令风格**:
-- Must: 149 次
-- Should: 130 次
-- Never: 48 次
-- Always: 35 次
+**Instruction Style**:
+- Must: 149 times
+- Should: 130 times
+- Never: 48 times
+- Always: 35 times
 
-**常用 XML 标签**: <example>, <user_information>, <tool_calling>, <making_code_changes>, <memory_system>
+**Common XML Tags**: <example>, <user_information>, <tool_calling>, <making_code_changes>, <memory_system>
 
 
 ### 6.5 Google_Gemini
 
-| 特性 | 值 |
-|------|-----|
-| Prompt 数量 | 8 |
-| 平均长度 | 21,156 字符 |
-| 使用 XML | ✅ |
-| 使用 Markdown | ✅ |
-| 使用示例 | ✅ |
-| 使用 Thinking | ✅ |
-| 使用代码块 | ✅ |
+| Feature | Value |
+|---------|-------|
+| Prompt Count | 8 |
+| Average Length | 21,156 characters |
+| Uses XML | ✅ |
+| Uses Markdown | ✅ |
+| Uses Examples | ✅ |
+| Uses Thinking | ✅ |
+| Uses Code Blocks | ✅ |
 
-**指令风格**:
-- Must: 96 次
-- Should: 71 次
-- Never: 4 次
-- Always: 36 次
+**Instruction Style**:
+- Must: 96 times
+- Should: 71 times
+- Never: 4 times
+- Always: 36 times
 
-**常用 XML 标签**: <head>, <style>, <description>, <html>, <body>
+**Common XML Tags**: <head>, <style>, <description>, <html>, <body>
 
 
 ### 6.6 Manus
 
-| 特性 | 值 |
-|------|-----|
-| Prompt 数量 | 10 |
-| 平均长度 | 12,731 字符 |
-| 使用 XML | ✅ |
-| 使用 Markdown | ✅ |
-| 使用示例 | ❌ |
-| 使用 Thinking | ✅ |
-| 使用代码块 | ✅ |
+| Feature | Value |
+|---------|-------|
+| Prompt Count | 10 |
+| Average Length | 12,731 characters |
+| Uses XML | ✅ |
+| Uses Markdown | ✅ |
+| Uses Examples | ❌ |
+| Uses Thinking | ✅ |
+| Uses Code Blocks | ✅ |
 
-**指令风格**:
-- Must: 93 次
-- Should: 11 次
-- Never: 6 次
-- Always: 6 次
+**Instruction Style**:
+- Must: 93 times
+- Should: 11 times
+- Never: 6 times
+- Always: 6 times
 
-**常用 XML 标签**: <writing_rules>, <intro>, <language_settings>, <system_capability>, <event_stream>
+**Common XML Tags**: <writing_rules>, <intro>, <language_settings>, <system_capability>, <event_stream>
 
 
 ### 6.7 v0_Vercel
 
-| 特性 | 值 |
-|------|-----|
-| Prompt 数量 | 7 |
-| 平均长度 | 40,040 字符 |
-| 使用 XML | ✅ |
-| 使用 Markdown | ✅ |
-| 使用示例 | ✅ |
-| 使用 Thinking | ✅ |
-| 使用代码块 | ✅ |
+| Feature | Value |
+|---------|-------|
+| Prompt Count | 7 |
+| Average Length | 40,040 characters |
+| Uses XML | ✅ |
+| Uses Markdown | ✅ |
+| Uses Examples | ✅ |
+| Uses Thinking | ✅ |
+| Uses Code Blocks | ✅ |
 
-**指令风格**:
-- Must: 224 次
-- Should: 54 次
-- Never: 66 次
-- Always: 86 次
+**Instruction Style**:
+- Must: 224 times
+- Should: 54 times
+- Never: 66 times
+- Always: 86 times
 
-**常用 XML 标签**: <example>, <thinking>, <key>, <quickedit>, <div>
+**Common XML Tags**: <example>, <thinking>, <key>, <quickedit>, <div>
 
 
 ### 6.8 Devin
 
-| 特性 | 值 |
-|------|-----|
-| Prompt 数量 | 6 |
-| 平均长度 | 26,897 字符 |
-| 使用 XML | ✅ |
-| 使用 Markdown | ✅ |
-| 使用示例 | ❌ |
-| 使用 Thinking | ✅ |
-| 使用代码块 | ❌ |
+| Feature | Value |
+|---------|-------|
+| Prompt Count | 6 |
+| Average Length | 26,897 characters |
+| Uses XML | ✅ |
+| Uses Markdown | ✅ |
+| Uses Examples | ❌ |
+| Uses Thinking | ✅ |
+| Uses Code Blocks | ❌ |
 
-**指令风格**:
-- Must: 87 次
-- Should: 111 次
-- Never: 63 次
-- Always: 29 次
+**Instruction Style**:
+- Must: 87 times
+- Should: 111 times
+- Never: 63 times
+- Always: 29 times
 
-**常用 XML 标签**: <message_user>, <old_str>, <new_str>, <report_environment_issue>, <open_file>
+**Common XML Tags**: <message_user>, <old_str>, <new_str>, <report_environment_issue>, <open_file>
 
 
-## 7. 常见 Prompt 组成部分
+## 7. Common Prompt Components
 
-| 组成部分 | 覆盖率 |
-|----------|--------|
+| Component | Coverage |
+|-----------|----------|
 | Formatting | 91.5% |
 | Examples | 90.5% |
 | Tool Use | 85.8% |
@@ -368,57 +368,57 @@ follow best practices.
 | Privacy | 13.7% |
 
 
-## 8. 总结：System Prompt 写作指南
+## 8. Summary: System Prompt Writing Guide
 
-### 8.1 推荐结构
+### 8.1 Recommended Structure
 
 ```
-1. 角色定义 (Role Definition)
-   - 明确身份和目的
-   - 使用 "You are..." 开头
+1. Role Definition (Role Definition)
+   - Clearly state identity and purpose
+   - Use "You are..." opening
 
-2. 能力说明 (Capabilities)
-   - 列出可以做的事情
-   - 说明擅长领域
+2. Capabilities (Capabilities)
+   - List what can be done
+   - Explain areas of expertise
 
-3. 限制说明 (Limitations)
-   - 明确不能做的事情
-   - 说明边界条件
+3. Limitations (Limitations)
+   - Clearly state what cannot be done
+   - Explain boundary conditions
 
-4. 行为准则 (Guidelines)
-   - 具体行为指导
-   - 回复格式要求
+4. Guidelines (Guidelines)
+   - Specific behavior guidance
+   - Response format requirements
 
-5. 示例 (Examples)
-   - 2-3 个典型示例
-   - 包含正反对比
+5. Examples (Examples)
+   - 2-3 typical examples
+   - Include positive/negative contrasts
 
-6. 安全规则 (Safety)
-   - 内容限制
-   - 拒绝场景
+6. Safety Rules (Safety)
+   - Content restrictions
+   - Refusal scenarios
 ```
 
-### 8.2 格式建议
+### 8.2 Format Recommendations
 
-1. **使用 XML 标签**: 结构化内容，方便解析
-2. **使用 Markdown**: 标题层级清晰
-3. **提供示例**: 用具体例子说明期望行为
-4. **分层指令**: 强/中/弱指令区分使用
+1. **Use XML Tags**: Structure content for easy parsing
+2. **Use Markdown**: Clear header hierarchy
+3. **Provide Examples**: Use specific examples to illustrate expected behavior
+4. **Layered Instructions**: Distinguish between strong/medium/weak instructions
 
-### 8.3 长度建议
+### 8.3 Length Recommendations
 
-- **简单任务**: 1,000 - 5,000 字符
-- **中等复杂**: 5,000 - 15,000 字符
-- **复杂任务**: 15,000 - 50,000 字符
-- **超复杂 (如 Coding)**: 50,000+ 字符
+- **Simple Tasks**: 1,000 - 5,000 characters
+- **Medium Complexity**: 5,000 - 15,000 characters
+- **Complex Tasks**: 15,000 - 50,000 characters
+- **Super Complex (e.g., Coding)**: 50,000+ characters
 
-### 8.4 注意事项
+### 8.4 Considerations
 
-1. ❌ 避免过于冗长和重复
-2. ❌ 避免矛盾的指令
-3. ✅ 优先级要明确
-4. ✅ 边界情况要说明
-5. ✅ 定期更新和迭代
+1. ❌ Avoid excessive verbosity and repetition
+2. ❌ Avoid contradictory instructions
+3. ✅ Priorities must be clear
+4. ✅ Edge cases must be explained
+5. ✅ Regular updates and iteration
 
 ---
-*报告生成时间: 2025-12-10 20:31:46*
+*Report generated: 2025-12-10 20:31:46*

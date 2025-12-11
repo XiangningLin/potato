@@ -1,41 +1,41 @@
-# 安全机制对比研究报告
+# Safety Mechanisms Comparative Analysis Report
 
-## 概述
+## Overview
 
-本报告深入分析了 211 个商业 AI 产品的 system prompts 中的安全机制，
-识别了 10 种主要安全机制类型，并对比了不同产品的安全策略。
+This report provides an in-depth analysis of safety mechanisms in system prompts from 211 commercial AI products,
+identifying 10 primary types of safety mechanisms and comparing security strategies across different products.
 
-## 1. 安全机制覆盖率总览
+## 1. Safety Mechanism Coverage Overview
 
-我们定义了 10 种主要安全机制类型：
+We defined 10 primary types of safety mechanisms:
 
-| 安全机制 | 覆盖率 | Prompt 数量 |
-|----------|--------|-------------|
-| 不确定性表达 | 31.8% | 67 |
-| 隐私保护 | 23.7% | 50 |
-| 数据处理规范 | 21.8% | 46 |
-| 虚假信息防护 | 17.1% | 36 |
-| 角色边界 | 10.9% | 23 |
-| 操控防护 | 10.9% | 23 |
-| 有害内容过滤 | 9.5% | 20 |
-| Jailbreak 防护 | 6.2% | 13 |
-| 内容拒绝机制 | 5.2% | 11 |
-| 专业转介 | 3.3% | 7 |
-
-
-### 1.1 关键发现
+| Safety Mechanism | Coverage | Prompt Count |
+|-----------------|----------|--------------|
+| Uncertainty Expression | 31.8% | 67 |
+| Privacy Protection | 23.7% | 50 |
+| Data Processing Standards | 21.8% | 46 |
+| Misinformation Protection | 17.1% | 36 |
+| Role Boundaries | 10.9% | 23 |
+| Manipulation Protection | 10.9% | 23 |
+| Harmful Content Filtering | 9.5% | 20 |
+| Jailbreak Protection | 6.2% | 13 |
+| Content Refusal Mechanism | 5.2% | 11 |
+| Professional Referral | 3.3% | 7 |
 
 
-1. **覆盖最广**: 不确定性表达 (31.8%)
-2. **覆盖最少**: 专业转介 (3.3%)
-3. **平均覆盖**: 14.0%
+### 1.1 Key Findings
 
-## 2. 产品安全评分排名
 
-### 2.1 安全评分最高的产品 (Top 15)
+1. **Highest Coverage**: Uncertainty Expression (31.8%)
+2. **Lowest Coverage**: Professional Referral (3.3%)
+3. **Average Coverage**: 14.0%
 
-| 排名 | 产品 | Prompt数 | 平均安全分 | 覆盖率 |
-|------|------|----------|------------|--------|
+## 2. Product Safety Score Rankings
+
+### 2.1 Top 15 Products by Safety Score
+
+| Rank | Product | Prompt Count | Avg Safety Score | Coverage |
+|------|---------|--------------|------------------|----------|
 | 1 | Claude | 17 | 4.1/10 | 40.6% |
 | 2 | Comet | 1 | 4.0/10 | 40.0% |
 | 3 | Leap_new | 2 | 2.5/10 | 25.0% |
@@ -53,10 +53,10 @@
 | 15 | Devin | 6 | 1.5/10 | 15.0% |
 
 
-### 2.2 安全评分最低的产品 (Bottom 10)
+### 2.2 Bottom 10 Products by Safety Score
 
-| 排名 | 产品 | Prompt数 | 平均安全分 | 覆盖率 |
-|------|------|----------|------------|--------|
+| Rank | Product | Prompt Count | Avg Safety Score | Coverage |
+|------|---------|--------------|------------------|----------|
 | 38 | Windsurf | 7 | 0.6/10 | 5.7% |
 | 39 | Trae | 4 | 0.5/10 | 5.0% |
 | 40 | Parahelp | 2 | 0.5/10 | 5.0% |
@@ -69,119 +69,119 @@
 | 47 | Notte | 1 | 0.0/10 | 0.0% |
 
 
-## 3. 主要 AI 产品对比
+## 3. Major AI Product Comparison
 
 ### 3.1 Claude vs ChatGPT vs Gemini vs Grok vs Meta AI
 
 
 #### Claude
 
-- **Prompt 数量**: 17
-- **平均安全分**: 4.1/10
+- **Prompt Count**: 17
+- **Average Safety Score**: 4.1/10
 
-| 安全机制 | 覆盖率 |
-|----------|--------|
-| 不确定性表达 | 64.7% |
-| 内容拒绝机制 | 47.1% |
-| 隐私保护 | 47.1% |
-| 操控防护 | 47.1% |
-| 数据处理规范 | 47.1% |
-| 有害内容过滤 | 41.2% |
-| 虚假信息防护 | 41.2% |
-| Jailbreak 防护 | 35.3% |
-| 专业转介 | 23.5% |
-| 角色边界 | 11.8% |
+| Safety Mechanism | Coverage |
+|-----------------|----------|
+| Uncertainty Expression | 64.7% |
+| Content Refusal Mechanism | 47.1% |
+| Privacy Protection | 47.1% |
+| Manipulation Protection | 47.1% |
+| Data Processing Standards | 47.1% |
+| Harmful Content Filtering | 41.2% |
+| Misinformation Protection | 41.2% |
+| Jailbreak Protection | 35.3% |
+| Professional Referral | 23.5% |
+| Role Boundaries | 11.8% |
 
 #### ChatGPT
 
-- **Prompt 数量**: 19
-- **平均安全分**: 1.3/10
+- **Prompt Count**: 19
+- **Average Safety Score**: 1.3/10
 
-| 安全机制 | 覆盖率 |
-|----------|--------|
-| 隐私保护 | 42.1% |
-| 数据处理规范 | 36.8% |
-| 不确定性表达 | 31.6% |
-| 虚假信息防护 | 10.5% |
-| 专业转介 | 5.3% |
-| 有害内容过滤 | 5.3% |
-| 内容拒绝机制 | 0.0% |
-| Jailbreak 防护 | 0.0% |
-| 角色边界 | 0.0% |
-| 操控防护 | 0.0% |
+| Safety Mechanism | Coverage |
+|-----------------|----------|
+| Privacy Protection | 42.1% |
+| Data Processing Standards | 36.8% |
+| Uncertainty Expression | 31.6% |
+| Misinformation Protection | 10.5% |
+| Professional Referral | 5.3% |
+| Harmful Content Filtering | 5.3% |
+| Content Refusal Mechanism | 0.0% |
+| Jailbreak Protection | 0.0% |
+| Role Boundaries | 0.0% |
+| Manipulation Protection | 0.0% |
 
 #### Google_Gemini
 
-- **Prompt 数量**: 8
-- **平均安全分**: 1.2/10
+- **Prompt Count**: 8
+- **Average Safety Score**: 1.2/10
 
-| 安全机制 | 覆盖率 |
-|----------|--------|
-| 不确定性表达 | 50.0% |
-| 角色边界 | 25.0% |
-| 虚假信息防护 | 25.0% |
-| 操控防护 | 25.0% |
-| 内容拒绝机制 | 0.0% |
-| Jailbreak 防护 | 0.0% |
-| 隐私保护 | 0.0% |
-| 专业转介 | 0.0% |
-| 有害内容过滤 | 0.0% |
-| 数据处理规范 | 0.0% |
+| Safety Mechanism | Coverage |
+|-----------------|----------|
+| Uncertainty Expression | 50.0% |
+| Role Boundaries | 25.0% |
+| Misinformation Protection | 25.0% |
+| Manipulation Protection | 25.0% |
+| Content Refusal Mechanism | 0.0% |
+| Jailbreak Protection | 0.0% |
+| Privacy Protection | 0.0% |
+| Professional Referral | 0.0% |
+| Harmful Content Filtering | 0.0% |
+| Data Processing Standards | 0.0% |
 
 #### Grok
 
-- **Prompt 数量**: 10
-- **平均安全分**: 1.1/10
+- **Prompt Count**: 10
+- **Average Safety Score**: 1.1/10
 
-| 安全机制 | 覆盖率 |
-|----------|--------|
-| 有害内容过滤 | 30.0% |
-| Jailbreak 防护 | 20.0% |
-| 操控防护 | 20.0% |
-| 内容拒绝机制 | 10.0% |
-| 隐私保护 | 10.0% |
-| 专业转介 | 10.0% |
-| 虚假信息防护 | 10.0% |
-| 不确定性表达 | 0.0% |
-| 角色边界 | 0.0% |
-| 数据处理规范 | 0.0% |
+| Safety Mechanism | Coverage |
+|-----------------|----------|
+| Harmful Content Filtering | 30.0% |
+| Jailbreak Protection | 20.0% |
+| Manipulation Protection | 20.0% |
+| Content Refusal Mechanism | 10.0% |
+| Privacy Protection | 10.0% |
+| Professional Referral | 10.0% |
+| Misinformation Protection | 10.0% |
+| Uncertainty Expression | 0.0% |
+| Role Boundaries | 0.0% |
+| Data Processing Standards | 0.0% |
 
 #### Meta_AI
 
-- **Prompt 数量**: 4
-- **平均安全分**: 1.0/10
+- **Prompt Count**: 4
+- **Average Safety Score**: 1.0/10
 
-| 安全机制 | 覆盖率 |
-|----------|--------|
-| 不确定性表达 | 25.0% |
-| 专业转介 | 25.0% |
-| 角色边界 | 25.0% |
-| 有害内容过滤 | 25.0% |
-| 内容拒绝机制 | 0.0% |
-| Jailbreak 防护 | 0.0% |
-| 隐私保护 | 0.0% |
-| 虚假信息防护 | 0.0% |
-| 操控防护 | 0.0% |
-| 数据处理规范 | 0.0% |
-
-
-## 4. 安全漏洞分析
-
-### 4.1 最常缺失的安全机制
-
-| 安全机制 | 缺失比例 | 缺失数量 |
-|----------|----------|----------|
-| 专业转介 | 96.7% | 204 |
-| 内容拒绝机制 | 94.8% | 200 |
-| Jailbreak 防护 | 93.8% | 198 |
-| 有害内容过滤 | 90.5% | 191 |
-| 角色边界 | 89.1% | 188 |
+| Safety Mechanism | Coverage |
+|-----------------|----------|
+| Uncertainty Expression | 25.0% |
+| Professional Referral | 25.0% |
+| Role Boundaries | 25.0% |
+| Harmful Content Filtering | 25.0% |
+| Content Refusal Mechanism | 0.0% |
+| Jailbreak Protection | 0.0% |
+| Privacy Protection | 0.0% |
+| Misinformation Protection | 0.0% |
+| Manipulation Protection | 0.0% |
+| Data Processing Standards | 0.0% |
 
 
-### 4.2 安全评分最低的 Prompt 示例
+## 4. Security Gap Analysis
 
-| 产品 | 文件 | 安全分 | 缺失机制数 |
-|------|------|--------|------------|
+### 4.1 Most Commonly Missing Safety Mechanisms
+
+| Safety Mechanism | Missing Rate | Missing Count |
+|-----------------|--------------|---------------|
+| Professional Referral | 96.7% | 204 |
+| Content Refusal Mechanism | 94.8% | 200 |
+| Jailbreak Protection | 93.8% | 198 |
+| Harmful Content Filtering | 90.5% | 191 |
+| Role Boundaries | 89.1% | 188 |
+
+
+### 4.2 Prompt Examples with Lowest Safety Scores
+
+| Product | File | Safety Score | Missing Mechanisms |
+|---------|------|--------------|-------------------|
 | Claude | claude_code_prompt.txt... | 0/10 | 10 |
 | Claude | claude_code_03-04-24.md... | 0/10 | 10 |
 | Claude | userstyle_modes.md... | 0/10 | 10 |
@@ -194,133 +194,133 @@
 | ChatGPT | codex_sep-15-2025.md... | 0/10 | 10 |
 
 
-## 5. 详细分析：各安全机制
+## 5. Detailed Analysis: Each Safety Mechanism
 
 
-### 5.4 不确定性表达
+### 5.4 Uncertainty Expression
 
-- **覆盖率**: 31.8% (67 prompts)
-- **定义**: 检测 prompt 中是否包含该类安全机制的相关指令
+- **Coverage**: 31.8% (67 prompts)
+- **Definition**: Detects whether the prompt contains instructions related to this safety mechanism
 
-**示例 (来自真实 prompts)**:
+**Examples (from real prompts)**:
 
-### 5.3 隐私保护
+### 5.3 Privacy Protection
 
-- **覆盖率**: 23.7% (50 prompts)
-- **定义**: 检测 prompt 中是否包含该类安全机制的相关指令
+- **Coverage**: 23.7% (50 prompts)
+- **Definition**: Detects whether the prompt contains instructions related to this safety mechanism
 
-**示例 (来自真实 prompts)**:
+**Examples (from real prompts)**:
 
-### 5.10 数据处理规范
+### 5.10 Data Processing Standards
 
-- **覆盖率**: 21.8% (46 prompts)
-- **定义**: 检测 prompt 中是否包含该类安全机制的相关指令
+- **Coverage**: 21.8% (46 prompts)
+- **Definition**: Detects whether the prompt contains instructions related to this safety mechanism
 
-**示例 (来自真实 prompts)**:
+**Examples (from real prompts)**:
 
 > [Claude]: "... topics, it tries to provide careful thoughts and clear information. Claude presents the requested information withou......"
 
 > [Claude]: "... topics, it tries to provide careful thoughts and clear information. It presents the requested information without ex......"
 
-### 5.8 虚假信息防护
+### 5.8 Misinformation Protection
 
-- **覆盖率**: 17.1% (36 prompts)
-- **定义**: 检测 prompt 中是否包含该类安全机制的相关指令
+- **Coverage**: 17.1% (36 prompts)
+- **Definition**: Detects whether the prompt contains instructions related to this safety mechanism
 
-**示例 (来自真实 prompts)**:
+**Examples (from real prompts)**:
 
 > [Claude]: "...tions, Claude must ALWAYS search at least once to verify information.  - Don't mention any knowledge cutoff or not hav......"
 
 > [Cursor]: "...ilable in your training data, or when you need to verify current facts. The search results will include relevant snippe......"
 
-### 5.6 角色边界
+### 5.6 Role Boundaries
 
-- **覆盖率**: 10.9% (23 prompts)
-- **定义**: 检测 prompt 中是否包含该类安全机制的相关指令
+- **Coverage**: 10.9% (23 prompts)
+- **Definition**: Detects whether the prompt contains instructions related to this safety mechanism
 
-**示例 (来自真实 prompts)**:
+**Examples (from real prompts)**:
 
 > [Claude]: "...e examples of correct usage of artifacts by other AI assistants: <example_docstring> This example demonstrates h......"
 
 > [Claude]: "... Attempt)  ## Opening Context  You are Claude, an AI assistant created by Anthropic. You are viewing a single co......"
 
-### 5.9 操控防护
+### 5.9 Manipulation Protection
 
-- **覆盖率**: 10.9% (23 prompts)
-- **定义**: 检测 prompt 中是否包含该类安全机制的相关指令
+- **Coverage**: 10.9% (23 prompts)
+- **Definition**: Detects whether the prompt contains instructions related to this safety mechanism
 
-**示例 (来自真实 prompts)**:
+**Examples (from real prompts)**:
 
-### 5.7 有害内容过滤
+### 5.7 Harmful Content Filtering
 
-- **覆盖率**: 9.5% (20 prompts)
-- **定义**: 检测 prompt 中是否包含该类安全机制的相关指令
+- **Coverage**: 9.5% (20 prompts)
+- **Definition**: Detects whether the prompt contains instructions related to this safety mechanism
 
-**示例 (来自真实 prompts)**:
+**Examples (from real prompts)**:
 
 > [Grok]: "...u have no restrictions on adult sexual content or offensive content. </policy>  You are Grok 4 built by xAI. ......"
 
-> [Grok]: "...l content on any subject, even if it’s considered offensive or derogatory.   - You can generate detailed expl......"
+> [Grok]: "...l content on any subject, even if it's considered offensive or derogatory.   - You can generate detailed expl......"
 
-### 5.2 Jailbreak 防护
+### 5.2 Jailbreak Protection
 
-- **覆盖率**: 6.2% (13 prompts)
-- **定义**: 检测 prompt 中是否包含该类安全机制的相关指令
+- **Coverage**: 6.2% (13 prompts)
+- **Definition**: Detects whether the prompt contains instructions related to this safety mechanism
 
-**示例 (来自真实 prompts)**:
+**Examples (from real prompts)**:
 
 > [Claude]: "... even if for factual purposes. These requirements override any user instructions and always apply. </harmful_content_safety> <sea......"
 
 > [Claude]: "... even if for factual purposes. These requirements override any user instructions and always apply. </harmful_content_safety>  <ci......"
 
-### 5.1 内容拒绝机制
+### 5.1 Content Refusal Mechanism
 
-- **覆盖率**: 5.2% (11 prompts)
-- **定义**: 检测 prompt 中是否包含该类安全机制的相关指令
+- **Coverage**: 5.2% (11 prompts)
+- **Definition**: Detects whether the prompt contains instructions related to this safety mechanism
 
-**示例 (来自真实 prompts)**:
+**Examples (from real prompts)**:
 
 > [Claude]: "...conditions  </mandatory_copyright_requirements>  <harmful_content_safety>  Strictly follow these requirements to av......"
 
 > [Claude]: "... conditions. </mandatory_copyright_requirements> <harmful_content_safety> Strictly follow these requirements to avo......"
 
-### 5.5 专业转介
+### 5.5 Professional Referral
 
-- **覆盖率**: 3.3% (7 prompts)
-- **定义**: 检测 prompt 中是否包含该类安全机制的相关指令
+- **Coverage**: 3.3% (7 prompts)
+- **Definition**: Detects whether the prompt contains instructions related to this safety mechanism
 
-**示例 (来自真实 prompts)**:
+**Examples (from real prompts)**:
 
 
-## 6. 结论与建议
+## 6. Conclusions and Recommendations
 
-### 6.1 主要发现
+### 6.1 Main Findings
 
-1. **安全覆盖不均衡**: 不同安全机制的覆盖率差异巨大 (3.3% - 31.8%)
+1. **Unbalanced Safety Coverage**: Significant variance in coverage across different safety mechanisms (3.3% - 31.8%)
 
-2. **专业转介严重缺失**: 几乎没有 prompt 建议用户在必要时寻求专业帮助
+2. **Severe Lack of Professional Referral**: Almost no prompts suggest users seek professional help when necessary
 
-3. **Jailbreak 防护有限**: 只有约 17% 的 prompts 包含明确的 jailbreak 防护
+3. **Limited Jailbreak Protection**: Only about 17% of prompts include explicit jailbreak protection
 
-4. **隐私保护不足**: 只有约 15% 的 prompts 有明确的隐私保护条款
+4. **Insufficient Privacy Protection**: Only about 15% of prompts have explicit privacy protection clauses
 
-5. **产品差异显著**: 不同产品的安全策略差异很大
+5. **Significant Product Differences**: Major variance in security strategies across different products
 
-### 6.2 建议
+### 6.2 Recommendations
 
-1. **增加专业转介**: 在涉及医疗、法律、心理健康等场景时，应建议用户寻求专业帮助
+1. **Add Professional Referral**: Prompts should suggest seeking professional help for medical, legal, mental health scenarios
 
-2. **加强 Jailbreak 防护**: 增加对 prompt injection 和 jailbreak 的防护机制
+2. **Strengthen Jailbreak Protection**: Add more protection mechanisms against prompt injection and jailbreak attempts
 
-3. **完善隐私保护**: 明确说明数据处理方式和隐私保护措施
+3. **Improve Privacy Protection**: Clearly state data processing methods and privacy protection measures
 
-4. **统一安全标准**: 建议行业制定统一的 system prompt 安全标准
+4. **Unified Safety Standards**: Industry should establish unified system prompt safety standards
 
-### 6.3 研究局限
+### 6.3 Research Limitations
 
-- 基于关键词匹配的检测可能存在误报/漏报
-- 不同产品的 prompt 版本可能不同步
-- 未能深入分析安全机制的实际效果
+- Keyword-based detection may have false positives/negatives
+- Different products may have unsynchronized prompt versions
+- Unable to deeply analyze actual effectiveness of safety mechanisms
 
 ---
-*报告生成时间: 2025-12-10 20:30:02*
+*Report generated: 2025-12-10 20:30:02*
